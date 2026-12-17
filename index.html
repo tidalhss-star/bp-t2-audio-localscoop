@@ -464,6 +464,7 @@ div[data-post-index-navigation="true"] { display:block !important; visibility:vi
 div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
 nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
 nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
 </style>  <meta name="twitter:card" content="summary">
 </head>
 <body><div data-post-index-navigation="true" aria-label="글 목록 안내"><a href="posts.html">글 목록</a></div>
@@ -680,7 +681,8 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
             </div>
         </aside>
 
-    </main>
+    <section aria-label="USB-C 연결 안내"><h2>휴대폰이나 PC에 3.5mm 이어폰을 연결하려면</h2><p><a href="https://audio.localscoop.online/posts/DAC-동글-C타입.html">USB-C DAC 동글 호환 확인: 음악 출력과 통화 마이크를 따로 확인하는 법</a></p></section>
+</main>
 
     <!-- Floating Dot Navigation -->
     <nav class="q-body-acjv-nav" aria-label="Quick Navigation">
@@ -734,5 +736,6 @@ nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inlin
             });
         });
     </script>
+<script data-site-metrics>(function(){try{if(navigator.webdriver)return;var E="https://s.localscoop.online/e",L=location,D=document,d=0;function s(t,k){try{var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}navigator.sendBeacon(E,JSON.stringify({h:L.hostname,p:L.pathname,t:t,r:r,c:(L.search.match(/utm_campaign=([^&]*)/)||[])[1]||"",k:k||null}))}catch(e){}}function g(){if(!d){d=1;s("engaged")}}s("view");setTimeout(function(){if(D.visibilityState==="visible")g()},15000);addEventListener("scroll",function(){try{if(scrollY+innerHeight>D.documentElement.scrollHeight*.5)g()}catch(e){}},{passive:true});addEventListener("pointerdown",g,{passive:true});addEventListener("click",function(e){try{var a=e.target.closest("a[href]");if(!a)return;var u=String(a.href),m=/^(tel|sms|mailto):/i.exec(u),k=m?m[1].toLowerCase():"";if(k==="mailto")k="mail";if(!k&&/^https?:\/\/(t\.me|telegram\.me|open\.kakao\.com|pf\.kakao\.com|wa\.me|line\.me|m\.me)(\/|$)/i.test(u))k="messenger";if(k)s("lead",k)}catch(x){}},true);addEventListener("submit",function(){s("lead","form")},true)}catch(e){}})();</script>
 </body>
 </html>

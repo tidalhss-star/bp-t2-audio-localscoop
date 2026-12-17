@@ -46,6 +46,11 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://audio.localscoop.online/posts/이어패드-수명.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://audio.localscoop.online/posts/anc-pnc-차이.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

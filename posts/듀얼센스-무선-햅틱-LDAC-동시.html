@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법</title>
+<meta name="description" content="듀얼센스를 무선으로 쓰면 햅틱이 빠지고, 헤드폰까지 같이 연결하면 끊기는 이유와 co-Link로 어댑터 하나에서 동시에 쓰는 조건, DSX와의 차이, 단점까지 정리했습니다.">
+  <link rel="canonical" href="https://audio.localscoop.online/posts/듀얼센스-무선-햅틱-LDAC-동시.html">
+  
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+        /* CSS Design System - Retro Neo-Brut (v6) with Clip Grid Elements */
+        :root {
+            --primary: #1b1a17;       /* Ink Black */
+            --secondary: #f4f1ea;     /* Warm Paper Tone */
+            --accent: #1bdebe;        /* Neon Teal */
+            --card-bg: #ffffff;       /* Pure Paper White */
+            --font-sans: ui-sans-serif, Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: Georgia, "Nanum Myeongjo", Batang, serif;
+            --font-mono: "SFMono-Regular", Consolas, Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--primary);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            padding: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px;
+            }
+        }
+
+        /* Semantic Hidden Elements */
+        .t-hero-9diz-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Masthead (No Hero, No Nav standard) */
+        .v-ico-6lwe {
+            margin-bottom: 80px;
+            border-bottom: 2px dashed var(--primary);
+            padding-bottom: 32px;
+            position: relative;
+        }
+
+        .m-main-qhxr-wrap {
+            transform: rotate(-1.2deg);
+            display: inline-block;
+            margin-bottom: 16px;
+            background-color: var(--accent);
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+        }
+
+        .r-nav-36on-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .r-nav-36on-definition {
+            font-size: 1.1rem;
+            font-family: var(--font-mono);
+            color: var(--primary);
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .n-list-5vgq-row {
+            margin-top: 24px;
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            color: #666;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Navigation (Structural Entropy - randomized ordering via flex order) */
+        .n-grid-dms3-container {
+            margin-bottom: 48px;
+        }
+
+        .n-grid-dms3-list {
+            display: flex;
+            list-style: none;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .n-grid-dms3-item a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border: 1px solid var(--primary);
+            border-radius: 24px;
+            background-color: var(--card-bg);
+            transition: all 0.2s ease;
+        }
+
+        .n-grid-dms3-item a:hover {
+            background-color: var(--accent);
+        }
+
+        /* Main Content Grid */
+        .r-head-6kyh {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+            gap: 32px;
+            margin-bottom: 80px;
+        }
+
+        @media (max-width: 768px) {
+            .r-head-6kyh {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* Card Styles with Retro Neo-Brut & Clip Grid Twist */
+        .v-txt-kbf0 {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        /* Intentional misalignment for indie feel */
+        .v-txt-kbf0:nth-child(even) {
+            transform: rotate(0.8deg);
+        }
+        .v-txt-kbf0:nth-child(3n) {
+            transform: rotate(-0.5deg);
+        }
+
+        /* Pull-quote card (Every 5th card styling) */
+        .v-txt-kbf0.n-item-9s6i-quote {
+            background-color: var(--accent);
+            grid-column: span 1;
+            transform: rotate(-1deg) scale(1.02);
+        }
+
+        .v-txt-kbf0-tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 24px;
+            align-self: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .v-txt-kbf0-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+
+        .v-txt-kbf0-desc {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 24px;
+        }
+
+        /* Narrative Section (Transition from Grid to 1-Column Narrative) */
+        .r-main-0msd-section {
+            border-top: 2px dashed var(--primary);
+            padding-top: 60px;
+            margin-bottom: 80px;
+        }
+
+        .r-main-0msd-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: 32px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .r-main-0msd-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 4px;
+            background: var(--accent);
+            z-index: -1;
+        }
+
+        .r-main-0msd-content {
+            max-width: 800px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .r-main-0msd-content p {
+            margin-bottom: 24px;
+        }
+
+        /* Comparison Table / Guide */
+        .q-txt-nwkz-container {
+            margin: 40px 0;
+            overflow-x: auto;
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            background-color: var(--card-bg);
+        }
+
+        .q-txt-nwkz {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .q-txt-nwkz th, .q-txt-nwkz td {
+            padding: 16px;
+            border-bottom: 1px solid var(--primary);
+        }
+
+        .q-txt-nwkz th {
+            background-color: var(--primary);
+            color: var(--secondary);
+            font-family: var(--font-mono);
+        }
+
+        .q-txt-nwkz tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* FAQ Section */
+        .n-txt-zvbo-section {
+            border-top: 2px dashed var(--primary);
+            padding-top: 60px;
+            margin-bottom: 80px;
+        }
+
+        .n-txt-zvbo-item {
+            margin-bottom: 32px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary);
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .n-txt-zvbo-question {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .n-txt-zvbo-answer {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* Floating Dot Navigation (Retro Neo-Brut indicator) */
+        .q-body-acjv-nav {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 100;
+            background: var(--card-bg);
+            padding: 12px;
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+        }
+
+        .q-body-acjv-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #ccc;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--primary);
+        }
+
+        .q-body-acjv-item.active {
+            background-color: var(--accent);
+            transform: scale(1.3);
+        }
+
+        /* Author Bio Section */
+        .k-body-wpi2-bio {
+            background-color: var(--primary);
+            color: var(--secondary);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .k-body-wpi2-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            border: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .k-body-wpi2-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .k-body-wpi2-name {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .k-body-wpi2-text {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .t-main-czat {
+            border-top: 1px solid var(--primary);
+            padding-top: 32px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+  <meta property="og:url" content="https://audio.localscoop.online/posts/듀얼센스-무선-햅틱-LDAC-동시.html">
+<style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>  <meta property="og:title" content="PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법">
+  <meta property="og:description" content="듀얼센스를 무선으로 쓰면 햅틱이 빠지고, 헤드폰까지 같이 연결하면 끊기는 이유와 co-Link로 어댑터 하나에서 동시에 쓰는 조건, DSX와의 차이, 단점까지 정리했습니다.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#414e81!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"왜 기본 블루투스 연결에서는 햅틱이 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"Windows 기본 블루투스 스택은 듀얼센스를 일반 게임패드로만 다루기 때문에 파형 햅틱과 적응형 트리거 신호가 전달되지 않습니다."}},{"@type":"Question","name":"설치 전에 확인할 조건은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"검증된 칩셋은 Intel AX200이며, 다른 어댑터는 호환성 검사를 먼저 통과해야 합니다. 14일 무료 체험으로 자기 환경에서 확인할 수 있습니다."}}]}</script>
+</head>
+<body>
+  <div class="container">
+    <header class="v-ico-6lwe" id="section-top">
+        <div class="m-main-qhxr-wrap">
+            
+        </div>
+        <p class="r-nav-36on-definition">3.5mm · 2.5mm · 4.4mm 물리적 구조와 신호 체계의 과학적 비교 분석</p>
+        
+        <div class="n-list-5vgq-row">
+            <span>호환성 검토: 2026.12.23</span>
+            <span>분류: 음향 하드웨어 분석</span>
+            <span>도메인: audio.localscoop.online</span>
+        </div>
+    <nav aria-label="오디오 안내"><a href="/">이어폰 단자 안내</a> · <a href="/posts.html">오디오 글 목록</a></nav>
+</header>
+    <main><nav aria-label="사이트 주요 메뉴" class="bpaas-reading-nav"><a href="/">홈</a><a href="/#guides">구매 가이드</a><a href="/posts.html">전체 글</a><a href="/contact.html">문의</a></nav><article class="content-guide"><h1>PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법</h1>
+<p class="affiliate-disclosure">이 글은 이 사이트 운영자가 개발한 co-Link의 제품 소개를 포함합니다. 직접 하드웨어를 시험한 사용 후기가 아니라 공식 공개 정보와 호환 조건을 정리한 안내입니다.</p>
+<p>듀얼센스를 PC에 블루투스로 연결하면 입력은 되지만 파형 햅틱·적응형 트리거·패드 스피커가 빠지는 경우가 많고, 여기에 블루투스 헤드폰까지 같은 어댑터로 같이 쓰면 소리가 끊기기도 합니다. co-Link는 블루투스 어댑터 하나를 직접 맡아 듀얼센스의 무선 햅틱·적응형 트리거·패드 스피커와 LDAC·aptX 헤드폰을 동시에 쓰게 하는 Windows용 프로그램입니다. 동글을 개조할 필요가 없다는 점이 핵심입니다.</p>
+<h2>왜 기본 블루투스 연결에서는 햅틱이 빠지나요?</h2>
+<p>Windows 기본 블루투스 스택은 듀얼센스를 일반 게임패드로만 다루기 때문에, 게임이 보내는 파형 햅틱과 적응형 트리거 신호가 패드까지 전달되지 않습니다. 유선으로 연결하면 되는 기능이 무선에서만 빠지는 이유입니다. co-Link는 어댑터를 Windows 기본 스택 대신 직접 제어해 이 신호들을 무선으로 전달합니다.</p>
+<h2>DSX와는 무엇이 다른가요?</h2>
+<table><thead><tr><th>구분</th><th>co-Link</th><th>DSX 등 기존 도구</th></tr></thead><tbody>
+<tr><td>무선 햅틱·트리거</td><td>지원</td><td>DSX+ DLC 등에서 지원</td></tr>
+<tr><td>LDAC·aptX 헤드폰 동시 사용</td><td>같은 어댑터 하나로 동시</td><td>헤드폰은 별도 연결·코덱 제한</td></tr>
+<tr><td>동글 개조</td><td>불필요</td><td>피코 동글 등 개조 방식 존재</td></tr>
+<tr><td>가격</td><td>US$14.99 (2026-12-23 확인, 2027-01-21까지, 이후 US$19.99)</td><td>도구마다 다름</td></tr>
+</tbody></table>
+<p>무선 햅틱만 필요하면 기존 도구로 충분할 수 있습니다. co-Link가 맞는 경우는 햅틱·트리거·패드 스피커와 고음질 코덱 헤드폰을 어댑터 하나로 동시에 쓰고 싶은 경우입니다.</p>
+<h2>설치 전에 확인할 조건은 무엇인가요?</h2>
+<ul>
+<li>검증된 칩셋은 Intel AX200입니다. 다른 어댑터는 설치 전 호환성 검사를 먼저 통과해야 합니다.</li>
+<li>어댑터를 co-Link 전용으로 전환하면 그 어댑터로는 Windows 일반 블루투스를 쓸 수 없습니다. 원래 드라이버로 되돌리는 복구 절차가 제공됩니다.</li>
+<li>설치 파일은 아직 코드 서명이 없어 Windows SmartScreen 경고가 뜰 수 있습니다.</li>
+<li>14일 무료 체험이 있어 결제 전에 자기 환경에서 되는지 먼저 확인할 수 있습니다.</li>
+</ul>
+<h2>어떤 사람에게는 맞지 않나요?</h2>
+<p>유선 연결로 충분하거나, 햅틱 없이 입력만 필요하거나, 헤드폰을 유선으로 쓰는 경우에는 굳이 필요하지 않습니다. 어댑터가 하나뿐이고 일반 블루투스 기기를 그 어댑터로 계속 써야 하는 경우도 전환 전에 대체 수단을 마련해야 합니다.</p>
+<h2>어디서 확인하면 되나요?</h2>
+<p>호환성 검사와 무료 체험은 <a href="https://colink.namanavi.com/ko/" rel="sponsored noopener">co-Link 공식 안내</a>에서 확인할 수 있습니다. 가격 US$14.99는 2026-12-23 확인 기준이며 2027-01-21까지 적용됩니다.</p>
+<h2>관련 글</h2>
+<p><a href="/posts/anc-pnc-차이.html">노이즈캔슬링이라고 다 같은 게 아닙니다 — 막는 소음이 다릅니다</a></p>
+</article>    <nav class="post-pager" aria-label="글 이동">
+      <a class="post-pager__prev" href="이어패드-수명.html">← 헤드폰 사기 전에 이어패드부터 보세요 — 교체 가능해야 오래 씁니다</a>
+      <a class="post-pager__next" href="25-to-44-변환-어댑터.html">2.5mm·4.4mm 어댑터: 케이블과 기기 쪽 단자 방향 확인 →</a>
+    </nav>
+    </main>
+  </div>
+<script data-site-metrics>(function(){try{if(navigator.webdriver)return;var E="https://s.localscoop.online/e",L=location,D=document,d=0;function s(t,k){try{var r="";try{r=D.referrer?new URL(D.referrer).hostname:""}catch(e){}navigator.sendBeacon(E,JSON.stringify({h:L.hostname,p:L.pathname,t:t,r:r,c:(L.search.match(/utm_campaign=([^&]*)/)||[])[1]||"",k:k||null}))}catch(e){}}function g(){if(!d){d=1;s("engaged")}}s("view");setTimeout(function(){if(D.visibilityState==="visible")g()},15000);addEventListener("scroll",function(){try{if(scrollY+innerHeight>D.documentElement.scrollHeight*.5)g()}catch(e){}},{passive:true});addEventListener("pointerdown",g,{passive:true});addEventListener("click",function(e){try{var a=e.target.closest("a[href]");if(!a)return;var u=String(a.href),m=/^(tel|sms|mailto):/i.exec(u),k=m?m[1].toLowerCase():"";if(k==="mailto")k="mail";if(!k&&/^https?:\/\/(t\.me|telegram\.me|open\.kakao\.com|pf\.kakao\.com|wa\.me|line\.me|m\.me)(\/|$)/i.test(u))k="messenger";if(k)s("lead",k)}catch(x){}},true);addEventListener("submit",function(){s("lead","form")},true)}catch(e){}})();</script>
+</body>
+</html>

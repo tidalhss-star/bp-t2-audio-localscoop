@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법</title>
-<meta name="description" content="듀얼센스를 무선으로 쓰면 햅틱이 빠지고, 헤드폰까지 같이 연결하면 끊기는 이유와 co-Link로 어댑터 하나에서 동시에 쓰는 조건, DSX와의 차이, 단점까지 정리했습니다.">
+  <title>듀얼센스 무선 햅틱과 LDAC 동시 사용, 990에서 330kbps로 바뀌는 조건</title>
+<meta name="description" content="co-Link의 헤드폰 단독·패드 동시 전송 차이와 Windows 호환 조건을 정리했습니다. 어댑터를 전환하기 전에 필요한 기능부터 점검하세요.">
   <link rel="canonical" href="https://audio.localscoop.online/posts/듀얼센스-무선-햅틱-LDAC-동시.html">
   
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -385,52 +385,37 @@ div[data-post-index-navigation="true"] a { display:inline-flex !important; visib
 nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
 nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
 :where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
-</style>  <meta property="og:title" content="PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법">
-  <meta property="og:description" content="듀얼센스를 무선으로 쓰면 햅틱이 빠지고, 헤드폰까지 같이 연결하면 끊기는 이유와 co-Link로 어댑터 하나에서 동시에 쓰는 조건, DSX와의 차이, 단점까지 정리했습니다.">
+</style>  <meta property="og:title" content="듀얼센스 무선 햅틱과 LDAC 동시 사용, 990에서 330kbps로 바뀌는 조건">
+  <meta property="og:description" content="co-Link의 헤드폰 단독·패드 동시 전송 차이와 Windows 호환 조건을 정리했습니다. 어댑터를 전환하기 전에 필요한 기능부터 점검하세요.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
-<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#414e81!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"왜 기본 블루투스 연결에서는 햅틱이 빠지나요?","acceptedAnswer":{"@type":"Answer","text":"Windows 기본 블루투스 스택은 듀얼센스를 일반 게임패드로만 다루기 때문에 파형 햅틱과 적응형 트리거 신호가 전달되지 않습니다."}},{"@type":"Question","name":"설치 전에 확인할 조건은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"검증된 칩셋은 Intel AX200이며, 다른 어댑터는 호환성 검사를 먼저 통과해야 합니다. 14일 무료 체험으로 자기 환경에서 확인할 수 있습니다."}}]}</script>
-</head>
+<style id="bpaas-reading-nav-style">.bpaas-reading-nav,.bpaas-buying-guides{width:min(100% - 28px,72rem);margin:16px auto;padding:14px 16px;border:1px solid #d5dce1;border-radius:12px;color:#182229;background:#fbfaf7;box-sizing:border-box;font:600 15px/1.5 system-ui,sans-serif}.bpaas-reading-nav{display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}.bpaas-reading-nav a,.bpaas-buying-guides a{color:#414e81!important;text-decoration:underline;text-underline-offset:.16em}.bpaas-reading-nav a:focus-visible,.bpaas-buying-guides a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.bpaas-buying-guides h2{color:#182229;margin:0 0 7px;font:700 clamp(1.15rem,4vw,1.55rem)/1.25 system-ui,sans-serif}.bpaas-buying-guides ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:5px 20px;margin:0;padding-left:1.25em}.bpaas-buying-guides a{display:inline-block;padding:4px 0}.bpaas-reading-nav a{display:inline-flex;align-items:center;min-height:34px}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"듀얼센스 무선 햅틱과 LDAC 동시 사용, 990에서 330kbps로 바뀌는 조건","description":"co-Link의 헤드폰 단독·패드 동시 전송 차이와 Windows 호환 조건을 정리했습니다. 어댑터를 전환하기 전에 필요한 기능부터 점검하세요.","url":"https://audio.localscoop.online/posts/듀얼센스-무선-햅틱-LDAC-동시.html","inLanguage":"ko"}</script>
+<style>.content-guide{word-break:keep-all;overflow-wrap:anywhere;line-height:1.8}.content-guide h1{line-height:1.32;text-wrap:balance}.content-guide .interest{font-size:.94rem;line-height:1.65;border-left:3px solid currentColor;padding-left:1em}.rate-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin:1.6rem 0}.rate-pair>div{padding:1em;color:#fdfdf9;background:#14212c}.rate-pair>div+div{color:#10212e;background:#8de8d9}.rate-pair dt,.spec-lines dt{font-weight:800}.rate-pair dd,.spec-lines dd{margin:.5em 0}.rate-pair b{font-size:2.2em;line-height:1.1;font-variant-numeric:tabular-nums}.spec-lines dt{border-top:1px solid currentColor;padding-top:.75em}.spec-lines dd{margin-bottom:1.1em}</style><style>body{overflow-wrap:anywhere}.v-ico-6lwe{margin-bottom:1rem;padding-bottom:.85rem}.r-nav-36on-definition{margin:0;line-height:1.4}.n-list-5vgq-row{margin:.55rem 0;gap:.25rem 1rem}.content-guide h1{font-size:clamp(1.6rem,4vw,2.7rem);margin:.65em 0}.content-guide h2{line-height:1.4;margin:1.5em 0 .75em}.content-guide p{margin-bottom:1.1em}.post-pager a{min-width:0;overflow-wrap:anywhere}.bpaas-reading-nav{margin-inline:0;width:100%}</style></head>
 <body>
   <div class="container">
     <header class="v-ico-6lwe" id="section-top">
-        <div class="m-main-qhxr-wrap">
-            
-        </div>
-        <p class="r-nav-36on-definition">3.5mm · 2.5mm · 4.4mm 물리적 구조와 신호 체계의 과학적 비교 분석</p>
+        
+        <p class="r-nav-36on-definition">PC 오디오 · 무선 전송률과 기기 호환</p>
         
         <div class="n-list-5vgq-row">
-            <span>호환성 검토: 2026.12.23</span>
+            <span>호환성 검토: 2027.01.02</span>
             <span>분류: 음향 하드웨어 분석</span>
-            <span>도메인: audio.localscoop.online</span>
+            
         </div>
-    <nav aria-label="오디오 안내"><a href="/">이어폰 단자 안내</a> · <a href="/posts.html">오디오 글 목록</a></nav>
+    <nav aria-label="오디오 안내"><a href="/">오디오 홈</a> · <a href="/posts.html">오디오 글 목록</a></nav>
 </header>
-    <main><nav aria-label="사이트 주요 메뉴" class="bpaas-reading-nav"><a href="/">홈</a><a href="/#guides">구매 가이드</a><a href="/posts.html">전체 글</a><a href="/contact.html">문의</a></nav><article class="content-guide"><h1>PC에서 듀얼센스 무선 햅틱과 LDAC 헤드폰을 동시에 쓰는 방법</h1>
-<p class="affiliate-disclosure">경제적 이해관계 고지: 이 글은 이 사이트 운영자가 개발·판매하는 co-Link의 제품 소개를 포함하며, 구매 시 운영자가 경제적 대가를 받습니다. 직접 하드웨어를 시험한 사용 후기가 아니라 공식 공개 정보와 호환 조건을 정리한 안내입니다.</p>
-<p>듀얼센스를 PC에 블루투스로 연결하면 입력은 되지만 파형 햅틱·적응형 트리거·패드 스피커가 빠지는 경우가 많고, 여기에 블루투스 헤드폰까지 같은 어댑터로 같이 쓰면 소리가 끊기기도 합니다. co-Link는 블루투스 어댑터 하나를 직접 맡아 듀얼센스의 무선 햅틱·적응형 트리거·패드 스피커와 LDAC·aptX 헤드폰을 동시에 쓰게 하는 Windows용 프로그램입니다. 동글을 개조할 필요가 없다는 점이 핵심입니다.</p>
-<h2>왜 기본 블루투스 연결에서는 햅틱이 빠지나요?</h2>
-<p>Windows 기본 블루투스 스택은 듀얼센스를 일반 게임패드로만 다루기 때문에, 게임이 보내는 파형 햅틱과 적응형 트리거 신호가 패드까지 전달되지 않습니다. 유선으로 연결하면 되는 기능이 무선에서만 빠지는 이유입니다. co-Link는 어댑터를 Windows 기본 스택 대신 직접 제어해 이 신호들을 무선으로 전달합니다.</p>
-<h2>DSX와는 무엇이 다른가요?</h2>
-<table><thead><tr><th>구분</th><th>co-Link</th><th>DSX 등 기존 도구</th></tr></thead><tbody>
-<tr><td>무선 햅틱·트리거</td><td>지원</td><td>DSX+ DLC 등에서 지원</td></tr>
-<tr><td>LDAC·aptX 헤드폰 동시 사용</td><td>같은 어댑터 하나로 동시</td><td>헤드폰은 별도 연결·코덱 제한</td></tr>
-<tr><td>동글 개조</td><td>불필요</td><td>피코 동글 등 개조 방식 존재</td></tr>
-<tr><td>가격</td><td>14일 무료체험 뒤 서명 전 특별가 US$4.99 (2026-12-26 확인, 먼저 사는 50명까지 또는 서명판 출시까지, 그 뒤 2027-01-21까지 US$14.99, 이후 US$19.99)</td><td>도구마다 다름</td></tr>
-</tbody></table>
-<p>무선 햅틱만 필요하면 기존 도구로 충분할 수 있습니다. co-Link가 맞는 경우는 햅틱·트리거·패드 스피커와 고음질 코덱 헤드폰을 어댑터 하나로 동시에 쓰고 싶은 경우입니다.</p>
-<h2>설치 전에 확인할 조건은 무엇인가요?</h2>
-<ul>
-<li>검증된 칩셋은 Intel AX200입니다. 다른 어댑터는 설치 전 호환성 검사를 먼저 통과해야 합니다.</li>
-<li>어댑터를 co-Link 전용으로 전환하면 그 어댑터로는 Windows 일반 블루투스를 쓸 수 없습니다. 원래 드라이버로 되돌리는 복구 절차가 제공됩니다.</li>
-<li>설치 파일은 아직 코드 서명이 없어 Windows SmartScreen 경고가 뜰 수 있습니다.</li>
-<li>14일 무료 체험이 있어 결제 전에 자기 환경에서 되는지 먼저 확인할 수 있습니다.</li>
-</ul>
-<p>마이크는 게임이나 회의 앱이 요청하면 알아서 켜집니다. 헤드폰 마이크를 쓰는 동안은 소리도 통화 음질이 되고, 앱이 마이크를 닫으면 음악 코덱으로 돌아옵니다. 듀얼센스 마이크도 무선으로 되고, 이때 헤드폰은 음악 코덱을 그대로 유지합니다. Switch Pro 컨트롤러도 무선으로 연결해 진동과 자이로를 쓸 수 있고, 버튼 배치도 바꿀 수 있습니다. DualSense Edge, DUALSHOCK 4, Xbox 패드 등은 아직 실물로 확인하지 못해 시험 중입니다.</p>
-<h2>어떤 사람에게는 맞지 않나요?</h2>
-<p>유선 연결로 충분하거나, 햅틱 없이 입력만 필요하거나, 헤드폰을 유선으로 쓰는 경우에는 굳이 필요하지 않습니다. 어댑터가 하나뿐이고 일반 블루투스 기기를 그 어댑터로 계속 써야 하는 경우도 전환 전에 대체 수단을 마련해야 합니다.</p>
-<h2>어디서 확인하면 되나요?</h2>
-<p>호환성 검사와 무료 체험은 <a href="https://colink.namanavi.com/ko/" rel="sponsored noopener">co-Link 공식 안내</a>에서 확인할 수 있습니다. 가격은 14일 무료체험 뒤 서명 전 특별가 US$4.99 (2026-12-26 확인, 먼저 사는 50명까지 또는 서명판 출시까지, 그 뒤 2027-01-21까지 US$14.99, 이후 US$19.99)입니다.</p>
+    <main><nav aria-label="사이트 주요 메뉴" class="bpaas-reading-nav"><a href="/">홈</a><a href="/#guides">구매 가이드</a><a href="/posts.html">전체 글</a><a href="/contact.html">문의</a></nav><article class="content-guide"><h1>듀얼센스 무선 햅틱과 LDAC 동시 사용, 990에서 330kbps로 바뀌는 조건</h1><p class="interest">운영자가 개발·판매하는 co-Link의 공개 사양을 정리했습니다. 구매 시 운영자에게 수익이 발생합니다. 독립적인 측정 후기는 아닙니다.</p>
+<p>헤드폰만 쓸 때 고른 LDAC 음질은 패드가 작동하는 순간에도 그대로일까요? co-Link는 <strong>헤드폰과 패드가 무선 대역을 나눠 쓸 때</strong> 패드의 소리·햅틱 전송에 맞춰 LDAC을 330kbps로 낮춥니다. 패드 스피커만 음소거하면 990kbps를 유지할 수 있다는 보장은 없습니다.</p>
+<dl class="rate-pair"><div><dt>헤드폰 단독</dt><dd>최대 <b>990</b> kbps</dd><dd>LDAC 지원 헤드폰에서 선택한 음질과 연결 환경에 따라 달라집니다.</dd></div><div><dt>헤드폰과 패드 동시 사용</dt><dd><b>330</b> kbps</dd><dd>무선 대역을 패드와 나눕니다. 패드로 보내는 신호가 끝나면 선택했던 음질로 돌아갑니다.</dd></div></dl>
+<p>이 숫자는 오디오 전송률입니다. 330이라는 수치로 조작 지연이나 체감 음질을 계산할 수는 없습니다. 다른 앱이나 모든 블루투스 연결에 적용되는 값도 아닙니다.</p>
+<h2>어떤 조건부터 확인할까요?</h2>
+<dl class="spec-lines"><dt>운영체제</dt><dd>64비트 Windows 10·11 대상입니다. ARM 기반 PC는 지원하지 않습니다.</dd>
+<dt>어댑터</dt><dd>제작사가 공개한 시험 환경은 Intel AX200입니다. 다른 내장 어댑터나 USB 동글은 프로그램의 호환성 검사 결과를 먼저 보세요. 모델명만으로 동작을 보장할 수 없습니다.</dd>
+<dt>사용 중인 기능</dt><dd>Windows 근거리 공유, 휴대폰 통화, 테더링이 필요하면 어댑터를 Windows로 돌려야 합니다. 게임 중에도 이런 기능을 계속 써야 한다면 먼저 전환이 가능한 상황인지 따져 보세요.</dd></dl>
+<h2>체험 중에는 세 구간을 비교하세요</h2>
+<p>LDAC 헤드폰으로 음악을 재생하고 선택한 음질을 기록하세요. 다음으로 패드 소리와 햅틱을 지원하는 게임 장면에서 전송률과 끊김을 확인합니다. 마지막으로 게임을 닫고 음악만 남겼을 때 원래 설정으로 돌아오는지 확인하세요.</p>
+<p>패드 사용 중에도 990kbps 유지가 필수라면 이 조합은 맞지 않습니다. 패드를 유선으로 쓸 수 있다면 그 상태와 먼저 비교하세요.</p>
+<p>2027년 1월 2일 <a href="https://colink.namanavi.com/ko/" rel="sponsored noopener">co-Link 공식 안내</a>에서 확인한 사양입니다. 호환성 검사와 14일 체험, 현재 결제 조건은 같은 페이지에서 확인할 수 있습니다.</p>
 <h2>관련 글</h2>
 <p><a href="/posts/anc-pnc-차이.html">노이즈캔슬링이라고 다 같은 게 아닙니다 — 막는 소음이 다릅니다</a></p>
 </article>    <nav class="post-pager" aria-label="글 이동">
